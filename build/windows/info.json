@@ -1,12 +1,12 @@
 {
 	"fixed": {
-		"file_version": "26.12.12",
-		"product_version": "26.12.12"
+		"file_version": "26.12.13",
+		"product_version": "26.12.13"
 	},
 	"info": {
 		"0409": {
-			"FileVersion": "26.12.12",
-			"ProductVersion": "26.12.12",
+			"FileVersion": "26.12.13",
+			"ProductVersion": "26.12.13",
 			"CompanyName": "SSHPad",
 			"FileDescription": "SSHPad - 免费开源的 Windows SSH 管理与运维面板",
 			"LegalCopyright": "© 2026 SSHPad",

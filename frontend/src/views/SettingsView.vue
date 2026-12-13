@@ -62,7 +62,7 @@ onMounted(async () => {
         <div class="row">
           <div>
             <div class="row-label">当前版本</div>
-            <div class="row-desc">SSHPad v{{ appInfo.version || '26.12.12' }}</div>
+            <div class="row-desc">SSHPad v{{ appInfo.version || '26.12.13' }}</div>
           </div>
           <el-button type="primary" :icon="Refresh" :loading="checking" @click="manualCheck">
             手动检查更新
@@ -128,7 +128,7 @@ onMounted(async () => {
             SSHPad 是独立开源项目，与极目 / GMSSH / 宝塔面板 / 1Panel 及其所属公司无任何关联，
             也未获得其授权或背书。
           </p>
-          <p class="copyright">版本 v{{ appInfo.version || '26.12.12' }} · © 2026 SSHPad</p>
+          <p class="copyright">版本 v{{ appInfo.version || '26.12.13' }} · © 2026 SSHPad</p>
         </div>
       </section>
     </div>

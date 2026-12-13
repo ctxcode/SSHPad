@@ -124,7 +124,7 @@ const placeholder = computed(() => {
         >
           <el-option v-for="t in themes" :key="t.key" :label="t.name" :value="t.key" />
         </el-select>
-        <span class="version">v{{ appInfo.version || '26.12.12' }} · 免费开源</span>
+        <span class="version">v{{ appInfo.version || '26.12.13' }} · 免费开源</span>
       </div>
     </aside>
 

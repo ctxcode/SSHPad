@@ -4,13 +4,13 @@
 >
 > Free, open-source SSH manager and server operations panel for Windows.
 
-[![Download](https://img.shields.io/badge/Download-SSHPad%2026.12.12-3FDD8F?style=for-the-badge)](https://github.com/HacknetApex/SSHPad/releases/latest)
+[![Download](https://img.shields.io/badge/Download-SSHPad%2026.12.13-3FDD8F?style=for-the-badge)](https://github.com/HacknetApex/SSHPad/releases/latest)
 
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D4)
 ![Go](https://img.shields.io/badge/Go-1.26%2B-00ADD8)
 ![Wails](https://img.shields.io/badge/Wails-v3-DF0000)
 ![Vue](https://img.shields.io/badge/Vue-3-42B883)
-![Version](https://img.shields.io/badge/version-26.12.12-4F8CFF)
+![Version](https://img.shields.io/badge/version-26.12.13-4F8CFF)
 ![License](https://img.shields.io/badge/license-MIT-3FDD8F)
 
 ---
@@ -130,7 +130,7 @@ wails3 package GOOS=windows
 
 ### 版本号规则
 
-版本号格式为 `YY.M.D`（年.月.日），例如 `26.12.12` 表示 2026 年 12 月 12 日。版本号集中定义于 `internal/version/version.go`。
+版本号格式为 `YY.M.D`（年.月.日），例如 `26.12.13` 表示 2026 年 12 月 13 日。版本号集中定义于 `internal/version/version.go`。
 
 ### 参与贡献
 
@@ -256,7 +256,7 @@ Output: `bin/SSHPad-x64-installer.exe`
 
 ### Versioning
 
-Versions use the `YY.M.D` format. For example, `26.12.12` means December 12, 2026. The version is defined in `internal/version/version.go`.
+Versions use the `YY.M.D` format. For example, `26.12.13` means December 13, 2026. The version is defined in `internal/version/version.go`.
 
 ### Contributing
 

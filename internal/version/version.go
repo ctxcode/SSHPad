@@ -1,10 +1,10 @@
 // Package version 集中维护 SSHPad 的版本号与更新相关常量。
-// 版本号格式为 YY.M.D（年.月.日），例如 26.12.12 表示 2026 年 12 月 7 日。
+// 版本号格式为 YY.M.D（年.月.日），例如 26.12.13 表示 2026 年 12 月 13 日。
 package version
 
 const (
 	// Version 当前应用版本号，格式 YY.M.D。
-	Version = "26.12.12"
+	Version = "26.12.13"
 
 	// AppName 产品名称。
 	AppName = "SSHPad"

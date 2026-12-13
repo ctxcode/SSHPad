@@ -64,7 +64,7 @@ function backHome() {
           <el-icon><House /></el-icon>
           <span>返回首页</span>
         </button>
-        <span class="foot-meta">v{{ appInfo.version || '26.12.12' }} · 免费开源</span>
+        <span class="foot-meta">v{{ appInfo.version || '26.12.13' }} · 免费开源</span>
       </div>
     </div>
   </div>
