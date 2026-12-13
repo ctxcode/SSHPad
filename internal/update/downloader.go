@@ -32,7 +32,7 @@ func Download(progress func(downloaded, total int64)) (string, error) {
 	}
 
 	total := resp.ContentLength
-	target := filepath.Join(os.TempDir(), "sshGO-update-setup.exe")
+	target := filepath.Join(os.TempDir(), "SSHPad-update-setup.exe")
 	tmp := target + ".part"
 	_ = os.Remove(tmp)
 
