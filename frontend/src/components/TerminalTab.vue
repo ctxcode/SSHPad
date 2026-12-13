@@ -2,7 +2,7 @@
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { Terminal } from '@xterm/xterm'
 import { FitAddon } from '@xterm/addon-fit'
-import { Events } from '@wailsio/runtime'
+import { Clipboard, Events } from '@wailsio/runtime'
 import { ElMessage } from 'element-plus'
 import { TerminalService } from '../../bindings/github.com/sshgo/sshgo-desktop/internal/services'
 import type { TerminalTabState } from '../store'
@@ -56,20 +56,65 @@ async function connect() {
   }
 }
 
+async function copySelection() {
+  const selection = term?.getSelection() ?? ''
+  if (!selection) return false
+  try {
+    await Clipboard.SetText(selection)
+  } catch {
+    try {
+      await navigator.clipboard.writeText(selection)
+    } catch {
+      ElMessage.warning('复制失败，请重试')
+    }
+  }
+  return true
+}
+
+async function pasteClipboard() {
+  let text = ''
+  try {
+    text = await Clipboard.Text()
+  } catch {
+    try {
+      text = await navigator.clipboard.readText()
+    } catch {
+      text = ''
+    }
+  }
+  if (text) term?.paste(text)
+}
+
+/** 右键：有选中内容时复制，否则粘贴。 */
+function onContextMenu(ev: MouseEvent) {
+  ev.preventDefault()
+  if (term?.hasSelection()) {
+    void copySelection()
+  } else {
+    void pasteClipboard()
+  }
+}
+
 function setupClipboard() {
   term?.attachCustomKeyEventHandler((ev: KeyboardEvent) => {
-    if (ev.type === 'keydown' && ev.ctrlKey && ev.shiftKey && ev.key.toLowerCase() === 'c') {
-      const selection = term?.getSelection()
-      if (selection) navigator.clipboard.writeText(selection).catch(() => {})
+    if (ev.type !== 'keydown') return true
+    const key = ev.key.toLowerCase()
+    const ctrl = ev.ctrlKey || ev.metaKey
+    if (ctrl && ev.shiftKey && key === 'c') {
+      void copySelection()
       return false
     }
-    if (ev.type === 'keydown' && ev.ctrlKey && ev.shiftKey && ev.key.toLowerCase() === 'v') {
-      navigator.clipboard
-        .readText()
-        .then((text) => {
-          if (text) term?.paste(text)
-        })
-        .catch(() => {})
+    if (ctrl && ev.shiftKey && key === 'v') {
+      void pasteClipboard()
+      return false
+    }
+    // Windows 终端习惯：有选中内容时 Ctrl+C 复制，否则保留中断信号。
+    if (ctrl && !ev.shiftKey && key === 'c' && term?.hasSelection()) {
+      void copySelection()
+      return false
+    }
+    if (ctrl && !ev.shiftKey && key === 'v') {
+      void pasteClipboard()
       return false
     }
     return true
@@ -83,7 +128,6 @@ onMounted(() => {
     fontFamily: 'Consolas, "Cascadia Mono", "Courier New", monospace',
     scrollback: 8000,
     theme: theme(),
-    convertEol: true,
   })
   fitAddon = new FitAddon()
   term.loadAddon(fitAddon)
@@ -146,5 +190,5 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="host" style="height: 100%; width: 100%"></div>
+  <div ref="host" class="terminal-host" style="height: 100%; width: 100%" @contextmenu="onContextMenu"></div>
 </template>
